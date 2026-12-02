@@ -1,1 +1,138 @@
 
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My AI Video</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#11131c;color:white;font-family:Arial,sans-serif;padding:22px}
+
+h1{text-align:center;color:#a994ff}
+
+p{color:#bbb;text-align:center}
+
+.card{background:#202333;padding:18px;border-radius:16px;margin:18px 0}
+
+button,.upload{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#8065e9;color:white;font-size:16px;text-align:center;margin-top:12px}
+
+input,textarea{width:100%;padding:13px;border-radius:10px;border:0;margin-top:10px;background:#303448;color:white}
+
+img{width:100%;max-height:320px;object-fit:contain;margin-top:15px;border-radius:12px;display:none}
+
+small{color:#aaa}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>My AI Video</h1>
+
+<p>Dein privater KI-Video-Assistent</p>
+
+<div class="card">
+
+<h3>1. Foto auswählen</h3>
+
+<label class="upload">
+
+Foto aus Galerie wählen
+
+<input id="photo" type="file" accept="image/*" hidden>
+
+</label>
+
+<img id="preview">
+
+</div>
+
+<div class="card">
+
+<h3>2. Video beschreiben</h3>
+
+<textarea id="prompt" rows="4" placeholder="Beschreibe die gewünschte Bewegung ..."></textarea>
+
+<h3>3. Videolänge</h3>
+
+<select id="duration">
+
+<option value="5">5 Sekunden</option>
+
+<option value="10">10 Sekunden</option>
+
+<option value="20" selected>20 Sekunden</option>
+
+</select>
+
+<button onclick="start()">Video vorbereiten</button>
+
+<p id="status"></p>
+
+</div>
+
+<small>Version 1.0 – private Testversion</small>
+
+<script>
+
+const photo=document.getElementById("photo");
+
+const preview=document.getElementById("preview");
+
+photo.addEventListener("change",()=>{
+
+ const file=photo.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/"))return;
+
+ preview.src=URL.createObjectURL(file);
+
+ preview.style.display="block";
+
+ document.getElementById("status").textContent="Foto ausgewählt.";
+
+});
+
+function start(){
+
+ if(!photo.files.length){
+
+  alert("Bitte zuerst ein Foto auswählen.");
+
+  return;
+
+ }
+
+ if(!document.getElementById("prompt").value.trim()){
+
+  alert("Bitte eine Bewegung beschreiben.");
+
+  return;
+
+ }
+
+ document.getElementById("status").textContent=
+
+ "Dein Projekt ist vorbereitet. Die KI-Videogenerierung wird im nächsten Schritt angeschlossen.";
+
+}
+
+</script>
+
+</body>
+
+</html>
